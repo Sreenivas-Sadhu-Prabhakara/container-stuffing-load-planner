@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Container Stuffing &amp; Load Planner · Open MSME</title>
+<meta name="description" content="A free, offline load planner for small exporters: it works out how many cartons fit a 20', 40' or 40' high cube container by space and by gross-mass limit, loose or on pallets, and gives a wall-by-wall load plan and the shippable quantity for the packing list.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Load Planner <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Exports · India and the Philippines</p>
+    <h1>Container stuffing and load planner for small exporters</h1>
+    <p class="lede">Guessing what fits in a 20', 40' or 40' high cube either ships air or books a container the goods will not go into — or that goes over its weight limit. This works it out from the carton: wall by wall or pallet by pallet, under the gross-mass limit, across the container types, and down to the quantity for the packing list.</p>
+    <div class="who">
+      <span class="pill">Exporters planning cartons and pallets</span>
+      <span class="pill reg">ISO container types · SOLAS VI/2 gross-mass limit</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p>You type the carton's outer size, its gross weight, how many units it holds and how many units the order is. You say whether it must stay this way up, how many cartons high it may be stacked, and whether it goes loose or on pallets. For each container type the tool then works out four things.</p>
+    <p><strong>What fits by space, as it would really be loaded.</strong> A container is stuffed in walls, from the front end to the door. The tool builds each wall as a pattern that can be cut into blocks with straight lines — the kind of pattern a loader can follow — and then chooses walls of different depths to use up the length. On pallets it builds the unit load first (cartons per layer, layers under the height limit, nothing over the deck edge), checks the loaded pallet clears the door, and then places the pallets on the floor, one or two high.</p>
+    <p><strong>What fits by weight.</strong> The tare, your dunnage and lashing, every pallet and every carton count against the container's maximum gross mass — or against a lower limit of your own for the road, the carrier or the port. Whichever runs out first sets the answer, and the tool says which one it was.</p>
+    <p><strong>Which mix of containers carries the order.</strong> With your freight quotes it ranks the mixes by cost. Without them it ranks by the inside volume each mix hires, and says so. You can pick any mix yourself, including one that is too small. The plan then tells you exactly what is left behind.</p>
+    <p><strong>The load plan and the packing-list figures.</strong> Carton numbers per container, cartons, units, net and gross weight, pallets, cubic metres, and an estimated gross mass against the limit, with step-by-step loading instructions and a top view and wall view of each container. You can download it as a CSV or print it.</p>
+
+    <h2>A worked example (made up)</h2>
+    <p>The figures here are invented to show the arithmetic. Do not copy them: measure your own carton and check your own container.</p>
+    <p>Cartons 600 × 400 × 400 mm, 18 kg gross, 24 units each, to stay this way up. The order is 10,000 units. A 20' container is taken at the tool's typical inside size of 5,898 × 2,352 × 2,393 mm, less the tool's starting allowance of 50, 20 and 50 mm. That leaves 5,848 × 2,332 × 2,343 mm.</p>
+    <ul>
+      <li>Cartons: 10,000 ÷ 24 = 416.7, so 417 cartons. The last one holds 10,000 − 416 × 24 = 16 units.</li>
+      <li>A wall with the 600 mm side along the container is 2,332 ÷ 400 = 5 across and 2,343 ÷ 400 = 5 high, which is 25 cartons. Nine such walls use 5,400 mm.</li>
+      <li>The 448 mm left takes one wall with the 400 mm side along: 2,332 ÷ 600 = 3 across × 5 high = 15. In all, 9 × 25 + 15 = <strong>240 cartons</strong>, with 48 mm spare at the door.</li>
+      <li>Dividing the usable volume by the carton volume would have said 332. Nobody can load that, and the tool shows it only as a warning figure.</li>
+      <li>Weight: (30,480 − 2,180 kg tare) ÷ 18 = 1,572 cartons. Space binds, not weight.</li>
+      <li>Two 20' containers carry cartons 1–240 and 241–417. The estimated gross mass of the first is 2,180 + 240 × 18 = 6,500 kg. One 20' alone would ship 240 cartons (5,760 units) and leave 4,240 units behind.</li>
+    </ul>
+
+    <h2>The rules it works to</h2>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Rules">
+    <table class="breakdown">
+      <thead><tr><th>Rule</th><th>What the tool does with it</th></tr></thead>
+      <tbody>
+        <tr><td>SOLAS chapter VI regulation 2, verified gross mass (in force 1 July 2016), and IMO MSC.1/Circ.1475</td><td>Every gross figure is labelled an <em>estimate, not a VGM</em>. The VGM has to be obtained by weighing, by Method 1 or Method 2, by the shipper. The tool weighs nothing and declares nothing.</td></tr>
+        <tr><td>The container's maximum gross mass on its CSC safety-approval plate</td><td>This is the limit the plan stays under. The starting 30,480 kg is a widely quoted rating, not your container's. Later editions of ISO 668 allow higher ratings, so the starting figure may understate a 40'.</td></tr>
+        <tr><td>ISO container types (20' standard, 40' standard, 40' high cube)</td><td>Inside size, door opening and tare differ from one series to the next. They start as typical figures, each with its source shown, and every plan is stamped DRAFT until you confirm them for the container you are booking.</td></tr>
+        <tr><td>National VGM tolerances, road axle and gross limits</td><td>Not applied. The tolerance is set by each country's administration, and road limits depend on the truck and the route. Enter your own lower gross limit and a margin to keep below it.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre tabindex="0"># build it once, then run the binary anywhere
+go build -o container-stuffing-load-planner .
+./container-stuffing-load-planner
+
+# choose a different port or data file
+./container-stuffing-load-planner -addr 127.0.0.1:8174 -data ~/load-planner.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. The tool binds to the loopback address, makes no outbound network call, and keeps your container figures and saved jobs in one JSON file that only your user account can read.</p>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat"><h3>Space and weight, both</h3><p>Every container shows cartons by space and by weight. The smaller one wins and is named.</p></div>
+      <div class="feat"><h3>Wall-by-wall plan</h3><p>The walls are numbered with how many across and how high, so a loader can follow them. A part wall is marked.</p></div>
+      <div class="feat"><h3>Pallets that clear the door</h3><p>Cartons per layer with no overhang, layers under your height limit and the door opening, one or two high.</p></div>
+      <div class="feat"><h3>This way up and stack limits</h3><p>A carton marked this way up is never laid on its side. A stack limit is shared between the two tiers when pallets stand two high.</p></div>
+      <div class="feat"><h3>Shippable quantity</h3><p>Carton numbers per container, units in a part-full last carton, and the units left behind when the containers are too few.</p></div>
+      <div class="feat"><h3>DRAFT until confirmed</h3><p>Typical container figures keep every plan stamped DRAFT, on screen, in print and in the CSV. Changing a confirmed figure un-confirms it.</p></div>
+    </div>
+
+    <h2>What it does not do</h2>
+    <p>It plans one carton size per job. Mixed cartons, cargo that is not a box, weight distribution along the floor and the centre of gravity, lashing calculations, reefers and open-tops are not covered. Its patterns are good, buildable layouts, not a proven maximum, and a careful loader may sometimes fit a few more. Its gross mass is an estimate, not a VGM. Its CSV is the tool's own working layout, not a prescribed packing-list form. Related tools in the catalog: <a href="https://sreenivas-sadhu-prabhakara.github.io/one-entry-export-document-set/">One-Entry Export Document Set</a> for the export documents themselves, and <a href="https://sreenivas-sadhu-prabhakara.github.io/demurrage-detention-deadline-guard/">Demurrage &amp; Detention Deadline Guard</a> once the box is out.</p>
+
+    <div class="note">Check the inside size, door opening, tare and maximum gross of the container you are actually given — its CSC plate and door markings, or the carrier's specification — before relying on any figure here, and obtain the VGM by weighing.</div>
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

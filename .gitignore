@@ -1,0 +1,14 @@
+# the built binary
+/container-stuffing-load-planner
+/container-stuffing-load-planner.exe
+
+# the owner's figures — never commit them
+*-data.json
+*-data.json.tmp-*
+
+.tmp/
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

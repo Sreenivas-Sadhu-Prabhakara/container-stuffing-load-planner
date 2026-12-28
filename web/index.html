@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Container Stuffing &amp; Load Planner · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Load Planner <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your figures are stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Exports · India and the Philippines</p>
+    <h1>How many cartons go in the container, and how many ship</h1>
+    <p class="lede">Type the carton's size and weight and the order. It works out what a 20', 40' and 40' high cube really take — wall by wall or pallet by pallet, and under the gross-mass limit — which mix carries the order, and the quantity to put on the packing list.</p>
+    <div class="who">
+      <span class="pill">Small exporters loading cartons and pallets</span>
+      <span class="pill reg">ISO container types · SOLAS VI/2 gross-mass limit</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="plan" aria-pressed="true">Plan a load</button>
+    <button type="button" data-tab="load" aria-pressed="false">Load plan &amp; packing list</button>
+    <button type="button" data-tab="containers" aria-pressed="false">Containers &amp; limits</button>
+    <button type="button" data-tab="jobs" aria-pressed="false">Saved jobs</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── plan ───────── -->
+  <section class="card panel" id="panel-plan">
+    <h2>The carton and the order</h2>
+    <form id="plan-form" novalidate>
+      <div class="grid4">
+        <div class="field"><label for="cartonL">Length</label><input type="text" inputmode="decimal" id="cartonL" name="cartonL" placeholder="e.g. 600" autocomplete="off"></div>
+        <div class="field"><label for="cartonW">Width</label><input type="text" inputmode="decimal" id="cartonW" name="cartonW" placeholder="e.g. 400" autocomplete="off"></div>
+        <div class="field"><label for="cartonH">Height</label><input type="text" inputmode="decimal" id="cartonH" name="cartonH" placeholder="e.g. 400" autocomplete="off"></div>
+        <div class="field"><label for="cartonUnit">Unit</label>
+          <select id="cartonUnit" name="cartonUnit"><option value="mm">mm</option><option value="cm">cm</option></select></div>
+      </div>
+      <p class="hint">Outer size, measured on a packed carton — a bulging carton is bigger than its spec. Height is the side that stands upright.</p>
+      <div class="grid4">
+        <div class="field"><label for="grossKg">Gross weight <span class="hint">kg, one full carton</span></label><input type="text" inputmode="decimal" id="grossKg" name="grossKg" placeholder="weighed" autocomplete="off"></div>
+        <div class="field"><label for="netKg">Net weight <span class="hint">kg, optional</span></label><input type="text" inputmode="decimal" id="netKg" name="netKg" placeholder="goods only" autocomplete="off"></div>
+        <div class="field"><label for="unitsPer">Units per carton</label><input type="text" inputmode="numeric" id="unitsPer" name="unitsPer" placeholder="e.g. 24" autocomplete="off"></div>
+        <div class="field"><label for="orderUnits">Order quantity <span class="hint">units</span></label><input type="text" inputmode="numeric" id="orderUnits" name="orderUnits" placeholder="e.g. 10,000" autocomplete="off"></div>
+      </div>
+      <div class="grid4">
+        <div class="field check"><label><input type="checkbox" id="upright" name="upright"> This way up <span class="hint">never laid on its side</span></label></div>
+        <div class="field"><label for="maxStack">Stack limit <span class="hint">cartons high, optional</span></label><input type="text" inputmode="numeric" id="maxStack" name="maxStack" placeholder="from the carton mark" autocomplete="off"></div>
+        <div class="field"><label for="dunnageKg">Dunnage &amp; lashing <span class="hint">kg per container</span></label><input type="text" inputmode="decimal" id="dunnageKg" name="dunnageKg" placeholder="bags, timber, straps" autocomplete="off"></div>
+      </div>
+
+      <fieldset class="pallets">
+        <legend><label><input type="checkbox" id="usePallets" name="usePallets"> Load on pallets</label></legend>
+        <div id="pallet-fields" hidden>
+          <div class="grid4">
+            <div class="field"><label for="palletPreset">Footprint</label><select id="palletPreset"><option value="">Type my own</option></select></div>
+            <div class="field"><label for="palletL">Pallet length <span class="hint">mm</span></label><input type="text" inputmode="numeric" id="palletL" name="palletL" autocomplete="off"></div>
+            <div class="field"><label for="palletW">Pallet width <span class="hint">mm</span></label><input type="text" inputmode="numeric" id="palletW" name="palletW" autocomplete="off"></div>
+            <div class="field"><label for="palletH">Pallet height <span class="hint">mm, empty</span></label><input type="text" inputmode="numeric" id="palletH" name="palletH" placeholder="measure one" autocomplete="off"></div>
+          </div>
+          <div class="grid4">
+            <div class="field"><label for="palletKg">Empty pallet weight <span class="hint">kg</span></label><input type="text" inputmode="decimal" id="palletKg" name="palletKg" placeholder="weigh one" autocomplete="off"></div>
+            <div class="field"><label for="palletMaxH">Loaded height limit <span class="hint">mm incl. pallet, optional</span></label><input type="text" inputmode="numeric" id="palletMaxH" name="palletMaxH" autocomplete="off"></div>
+            <div class="field"><label for="palletMaxKg">Pallet load rating <span class="hint">kg, optional</span></label><input type="text" inputmode="decimal" id="palletMaxKg" name="palletMaxKg" autocomplete="off"></div>
+            <div class="field check"><label><input type="checkbox" id="doubleStack" name="doubleStack"> May stand two high</label></div>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Work it out</button>
+        <button class="btn ghost" type="button" id="clear-form">Clear</button>
+      </div>
+    </form>
+    <p class="stale" id="stale" hidden>The figures above have changed since the result below was worked out. Press <strong>Work it out</strong> again before you use it.</p>
+  </section>
+
+  <section class="card panel" id="panel-plan-result" hidden>
+    <div id="draft-banner"></div>
+    <h2>What each container takes</h2>
+    <div class="fits" id="fits"></div>
+    <h3 class="sub">Mixes that carry the whole order</h3>
+    <p class="hint" id="combo-why"></p>
+    <div id="combos"></div>
+    <h3 class="sub">Or choose the containers yourself</h3>
+    <form id="choose-form" class="choose" novalidate></form>
+  </section>
+
+  <!-- ───────── load plan ───────── -->
+  <section class="card panel" id="panel-load" hidden>
+    <div id="load-empty" class="empty">Work out a load under <em>Plan a load</em> first.</div>
+    <div id="load-body" hidden>
+      <div id="load-draft"></div>
+      <h2 id="load-title">Load plan</h2>
+      <div id="load-summary"></div>
+      <div id="load-warnings"></div>
+      <div id="load-containers"></div>
+      <h3 class="sub">Packing-list figures</h3>
+      <p class="hint">This tool's own working layout. Copy the figures into the packing list your buyer or carrier asks for; it is not a prescribed form.</p>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Packing-list figures">
+        <table class="breakdown packing" id="packing"></table>
+      </div>
+      <p class="note" id="vgm-note"></p>
+      <div class="btnrow">
+        <button class="btn primary" type="button" id="csv">Download CSV</button>
+        <button class="btn ghost" type="button" id="print">Print</button>
+      </div>
+      <div class="savejob">
+        <div class="field"><label for="jobName">Save this job as</label><input type="text" id="jobName" maxlength="80" placeholder="a name you will recognise" autocomplete="off"></div>
+        <button class="btn ghost" type="button" id="save-job">Save job</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── containers ───────── -->
+  <section class="card panel" id="panel-containers" hidden>
+    <h2>Containers &amp; limits</h2>
+    <p class="hint">These start as typical figures. Inside size, door, tare and maximum gross differ from one container series to the next; the maximum gross that counts is the one on the container's CSC safety-approval plate. Until you have checked a type against your booking or the box itself and ticked <em>confirmed</em>, every plan using it is stamped DRAFT. Changing a confirmed figure un-confirms it.</p>
+    <form id="settings-form" novalidate>
+      <div id="container-cards"></div>
+      <h3 class="sub">Allowances <span class="hint">your planning choice, not a rule; the starting figures are this tool's</span></h3>
+      <div class="grid4">
+        <div class="field"><label for="allowL">Keep free in length <span class="hint">mm</span></label><input type="text" inputmode="numeric" id="allowL" autocomplete="off"></div>
+        <div class="field"><label for="allowW">Keep free in width <span class="hint">mm</span></label><input type="text" inputmode="numeric" id="allowW" autocomplete="off"></div>
+        <div class="field"><label for="allowH">Keep free in height <span class="hint">mm</span></label><input type="text" inputmode="numeric" id="allowH" autocomplete="off"></div>
+        <div class="field"><label for="marginKg">Stay below every gross limit by <span class="hint">kg</span></label><input type="text" inputmode="decimal" id="marginKg" autocomplete="off"></div>
+      </div>
+      <div class="grid4">
+        <div class="field"><label for="currency">Freight quotes are in</label>
+          <select id="currency"><option value="INR">INR (₹)</option><option value="PHP">PHP (₱)</option><option value="USD">USD ($)</option></select></div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save figures</button></div>
+    </form>
+  </section>
+
+  <!-- ───────── jobs ───────── -->
+  <section class="card panel" id="panel-jobs" hidden>
+    <h2>Saved jobs</h2>
+    <p class="hint">A job keeps the carton, order and container choice exactly as typed. Opening one works the plan out again against today's container figures.</p>
+    <div id="jobs"></div>
+  </section>
+
+  <p class="note">Every number here is a plan, not a measurement. The estimated gross mass is <strong>not a verified gross mass (VGM)</strong>: SOLAS VI/2 requires the shipper to obtain the VGM by weighing — the packed container (Method 1) or all its contents plus the tare (Method 2) — before the ship's master may load it. Read the scope and rules in the README.</p>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Container Stuffing &amp; Load Planner — part of Open MSME. MIT licence. Your figures stay in the data file on this machine.</span>
+    <span>Related: <a href="https://sreenivas-sadhu-prabhakara.github.io/one-entry-export-document-set/">One-Entry Export Document Set</a> · <a href="https://sreenivas-sadhu-prabhakara.github.io/export-price-builder/">Export Price Builder</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
