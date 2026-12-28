@@ -79,3 +79,21 @@ func TestParseLengthUnits(t *testing.T) {
 		t.Fatal("a 200 m carton was accepted")
 	}
 }
+
+// Review fix: 60 × 40 × 40 typed with mm chosen (meant cm) read as a tiny
+// carton of 18 kg, and one 20' was said to carry an order that needs two.
+func TestCartonSizeInTheWrongUnitIsRefused(t *testing.T) {
+	r := RawInput{CartonL: "60", CartonW: "40", CartonH: "40", CartonUnit: "mm", GrossKg: "18", UnitsPer: "24", OrderUnits: "10000"}
+	if _, errs := r.Parse(); len(errs) != 1 || errs[0].Field != "cartonUnit" || !strings.Contains(errs[0].Message, "check the unit") {
+		t.Fatalf("%+v", errs)
+	}
+	r.CartonUnit = "cm"
+	if _, errs := r.Parse(); len(errs) != 0 {
+		t.Fatalf("%+v", errs)
+	}
+	// A carton of gold bars, 19.3 g/cm³ at most, still reads.
+	gold := RawInput{CartonL: "100", CartonW: "100", CartonH: "100", GrossKg: "19.3", UnitsPer: "1", OrderUnits: "1"}
+	if _, errs := gold.Parse(); len(errs) != 0 {
+		t.Fatalf("%+v", errs)
+	}
+}

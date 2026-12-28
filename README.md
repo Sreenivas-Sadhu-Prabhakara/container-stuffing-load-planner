@@ -14,8 +14,8 @@ order quantity. The tool then works out, for a 20' standard, a 40' standard and 
   opening), then placed on the floor one or two high;
 - **cartons by weight**: tare + dunnage + pallets + cartons against the container's maximum gross mass, or your own
   lower limit, less a margin you choose. Whichever limit runs out first decides, and the tool names it;
-- **the mixes of containers that carry the order**, ranked by your freight quotes or, without them, by the inside
-  volume hired;
+- **the mixes of containers that carry the order**, ranked by your freight quotes or, without them, by the fewest
+  containers and then the inside volume hired;
 - **the load plan and packing-list figures** for the mix you choose: carton numbers per container, cartons, units,
   net and gross weight, pallets, m³, the estimated gross mass against the limit, wall-by-wall or pallet loading
   steps, a top view and wall view of each container, a CSV download and a print view.

@@ -365,7 +365,7 @@
       var full = Math.min(u.walls, Math.floor(left / per));
       if (full > 0) {
         var how = w.nAcross ? w.nAcross + " across × " + w.nUp + " high, the carton's " + w.depth + " mm side along the container, " + w.across + " mm across, " + w.up + " mm upright"
-          : "in the mixed pattern drawn, " + w.depth + " mm deep";
+          : "in the mixed pattern drawn for the " + w.depth + " mm deep walls";
         ol.appendChild(el("li", "", "Load " + full + " wall" + (full > 1 ? "s" : "") + " of " + per + " cartons: " + how + "."));
       }
       for (var i = 0; i < u.walls; i++) {
@@ -438,8 +438,11 @@
         segs.forEach(function (s) { rect(top, s.x, 0, s.d, U[1], s.cls); });
         line(top, U[0], 0, U[0], U[1], "door");
         drawings.appendChild(figure(top, "Top view: walls from the front end (left) to the door (right). Dashed = not loaded, amber = part wall."));
-        var first = fit.walls[0].wall;
-        drawings.appendChild(figure(drawPattern(first.face, "Face of one full wall, " + first.face.count + " cartons", first.face.count), "One full wall seen from the door: " + first.face.count + " cartons."));
+        fit.walls.forEach(function (u) { // every wall type: a mixed one is only buildable from its drawing
+          var f = u.wall.face;
+          drawings.appendChild(figure(drawPattern(f, "Face of one full " + u.wall.depth + " mm deep wall, " + f.count + " cartons", f.count),
+            (fit.walls.length > 1 ? "A full " + u.wall.depth + " mm deep wall" : "One full wall") + " seen from the door: " + f.count + " cartons."));
+        });
       } else if (fit.pallets) {
         var pl = fit.pallets, perFloor = pl.floor.count;
         var used = l.pallets, spots = Math.ceil(used / pl.tiers), lastOn = l.cartons % pl.perPallet;

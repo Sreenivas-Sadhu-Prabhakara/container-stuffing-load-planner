@@ -21,9 +21,9 @@ type Combo struct {
 const maxCombos = 2_000_000
 
 // Combos ranks the container mixes that carry the order. With a freight quote
-// for every usable type, the cheapest mix wins; without one, the mix that
-// hires the least inside volume wins, and Basis says which measure was used.
-// Ties go to fewer containers, then to less spare room.
+// for every usable type, the cheapest mix wins; without one, the mix with the
+// fewest containers, then the least inside volume hired, and Basis says which
+// measure was used. Ties go to fewer containers, then to less spare room.
 func Combos(specs []ContainerSpec, fits []Fit, needed int64, keep int) ([]Combo, string, error) {
 	type opt struct {
 		code string
@@ -101,6 +101,12 @@ func Combos(specs []ContainerSpec, fits []Fit, needed int64, keep int) ([]Combo,
 	}
 	walk(0)
 	sort.SliceStable(all, func(a, b int) bool {
+		// Without quotes, volume alone put 2 × 20' (66.4 m³) above one 40'
+		// (67.7 m³), which almost always costs less: each box pays its own
+		// freight, handling and haulage, so fewer containers rank first.
+		if basis == "volume" && all[a].Containers != all[b].Containers {
+			return all[a].Containers < all[b].Containers
+		}
 		if all[a].Cost != all[b].Cost {
 			return all[a].Cost < all[b].Cost
 		}
@@ -112,7 +118,7 @@ func Combos(specs []ContainerSpec, fits []Fit, needed int64, keep int) ([]Combo,
 	if len(all) > keep {
 		all = all[:keep]
 	}
-	why := "ranked by the inside volume each mix hires, because a freight quote is missing for at least one container type — enter your quotes to rank by cost"
+	why := "ranked by the fewest containers, then the least inside volume hired, because a freight quote is missing for at least one container type — enter your quotes to rank by cost"
 	if freightAll {
 		why = "ranked by your freight quotes"
 	}

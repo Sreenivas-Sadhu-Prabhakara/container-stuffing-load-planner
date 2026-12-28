@@ -88,6 +88,12 @@ func (r RawInput) Parse() (Input, []FieldError) {
 	} else {
 		in.Carton.GrossG = g
 	}
+	// Denser than osmium (22.6 g/cm³, the densest metal) cannot be a carton:
+	// the size was typed in cm with mm chosen, which makes it a thousand times
+	// smaller and lets one container "take" the whole order.
+	if vol := int64(in.Carton.L) * int64(in.Carton.W) * int64(in.Carton.H); vol > 0 && in.Carton.GrossG*1000 > 23*vol {
+		need("cartonUnit", fmt.Sprintf("%s in a %d × %d × %d mm carton is denser than any metal — check the unit (%s)", Kg(in.Carton.GrossG), in.Carton.L, in.Carton.W, in.Carton.H, unit))
+	}
 	if g, err := optional(r.NetKg, func(s string) (int64, error) { return ParseKg(s, "Carton net weight") }); err != nil {
 		bad("netKg", err)
 	} else {

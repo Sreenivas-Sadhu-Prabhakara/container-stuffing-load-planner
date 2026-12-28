@@ -41,7 +41,7 @@
     <p>You type the carton's outer size, its gross weight, how many units it holds and how many units the order is. You say whether it must stay this way up, how many cartons high it may be stacked, and whether it goes loose or on pallets. For each container type the tool then works out four things.</p>
     <p><strong>What fits by space, as it would really be loaded.</strong> A container is stuffed in walls, from the front end to the door. The tool builds each wall as a pattern that can be cut into blocks with straight lines — the kind of pattern a loader can follow — and then chooses walls of different depths to use up the length. On pallets it builds the unit load first (cartons per layer, layers under the height limit, nothing over the deck edge), checks the loaded pallet clears the door, and then places the pallets on the floor, one or two high.</p>
     <p><strong>What fits by weight.</strong> The tare, your dunnage and lashing, every pallet and every carton count against the container's maximum gross mass — or against a lower limit of your own for the road, the carrier or the port. Whichever runs out first sets the answer, and the tool says which one it was.</p>
-    <p><strong>Which mix of containers carries the order.</strong> With your freight quotes it ranks the mixes by cost. Without them it ranks by the inside volume each mix hires, and says so. You can pick any mix yourself, including one that is too small. The plan then tells you exactly what is left behind.</p>
+    <p><strong>Which mix of containers carries the order.</strong> With your freight quotes it ranks the mixes by cost. Without them it ranks by the fewest containers, then the inside volume each mix hires, and says so. You can pick any mix yourself, including one that is too small. The plan then tells you exactly what is left behind.</p>
     <p><strong>The load plan and the packing-list figures.</strong> Carton numbers per container, cartons, units, net and gross weight, pallets, cubic metres, and an estimated gross mass against the limit, with step-by-step loading instructions and a top view and wall view of each container. You can download it as a CSV or print it.</p>
 
     <h2>A worked example (made up)</h2>
@@ -53,7 +53,7 @@
       <li>The 448 mm left takes one wall with the 400 mm side along: 2,332 ÷ 600 = 3 across × 5 high = 15. In all, 9 × 25 + 15 = <strong>240 cartons</strong>, with 48 mm spare at the door.</li>
       <li>Dividing the usable volume by the carton volume would have said 332. Nobody can load that, and the tool shows it only as a warning figure.</li>
       <li>Weight: (30,480 − 2,180 kg tare) ÷ 18 = 1,572 cartons. Space binds, not weight.</li>
-      <li>Two 20' containers carry cartons 1–240 and 241–417. The estimated gross mass of the first is 2,180 + 240 × 18 = 6,500 kg. One 20' alone would ship 240 cartons (5,760 units) and leave 4,240 units behind.</li>
+      <li>A 40' standard takes 490 the same way and carries all 417 alone; without freight quotes the tool ranks it first, as one box instead of two. If you choose two 20' instead, they carry cartons 1–240 and 241–417. The estimated gross mass of the first is 2,180 + 240 × 18 = 6,500 kg. One 20' alone would ship 240 cartons (5,760 units) and leave 4,240 units behind.</li>
     </ul>
 
     <h2>The rules it works to</h2>

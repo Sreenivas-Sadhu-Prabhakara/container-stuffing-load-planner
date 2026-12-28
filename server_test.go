@@ -77,7 +77,7 @@ func TestPlanWithBadFieldsShowsNoNumbers(t *testing.T) {
 
 func TestPlanCSV(t *testing.T) {
 	s, _ := newTestServer(t)
-	rec := call(t, s, "POST", "/api/plan.csv", planRequest{Raw: job})
+	rec := call(t, s, "POST", "/api/plan.csv", planRequest{Raw: job, Counts: map[string]int{"20GP": 2}})
 	if rec.Code != 200 || !strings.Contains(rec.Header().Get("Content-Disposition"), `"load-plan.csv"`) {
 		t.Fatalf("%d %v", rec.Code, rec.Header())
 	}

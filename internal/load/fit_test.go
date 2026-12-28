@@ -294,7 +294,7 @@ func TestParseRefusesNonsense(t *testing.T) {
 		}
 	}
 	_, errs = RawInput{CartonL: "6", CartonW: "4", CartonH: "4", CartonUnit: "mm", GrossKg: "18", NetKg: "19", UnitsPer: "1", OrderUnits: "1"}.Parse()
-	if len(errs) != 4 { // three tiny sides (likely cm typed as mm) and net above gross
+	if len(errs) != 5 { // three tiny sides (likely cm typed as mm), denser than any metal, and net above gross
 		t.Fatalf("%+v", errs)
 	}
 }

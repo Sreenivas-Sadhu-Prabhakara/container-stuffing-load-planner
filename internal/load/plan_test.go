@@ -172,10 +172,15 @@ func TestCombos(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	// By volume: one 40' GP (≈ 67.7 m³) beats two 20' (≈ 66.4 m³)? No — two
-	// 20' hire 2 × 33.2 = 66.4 m³, less than one 40' GP's 67.7 m³.
-	if combos[0].Counts["20GP"] != 2 || combos[0].Basis != "volume" || !strings.Contains(why, "missing") {
+	// Review fix: without quotes, two 20' (2 × 33.2 = 66.4 m³) ranked above
+	// one 40' GP (67.7 m³) on volume alone, though one box is the cheaper
+	// booking (see the quotes below). Fewest containers first, then volume:
+	// one 40' GP, then one 40' HC, then two 20'.
+	if combos[0].Counts["40GP"] != 1 || combos[0].Containers != 1 || combos[0].Basis != "volume" || !strings.Contains(why, "fewest containers") {
 		t.Fatalf("%+v %s", combos[0], why)
+	}
+	if combos[1].Counts["40HC"] != 1 || combos[2].Counts["20GP"] != 2 {
+		t.Fatalf("%+v", combos)
 	}
 	for i := range s {
 		s[i].Freight = []int64{9000000, 12000000, 13000000}[i]
